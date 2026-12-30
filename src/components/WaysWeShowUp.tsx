@@ -1,5 +1,9 @@
 import Image from "next/image";
 import { EyebrowPill, HighlightPill } from "./HeroPrimitives";
+import {
+  CommunityEngagementSvg,
+  DeepConversationsSvg,
+} from "./WaysSvgs";
 
 const ways = [
   {
@@ -24,8 +28,7 @@ const ways = [
     index: "03",
     title: "Deep Conversations",
     body: "Organising interactive conversations and discussions around emotional experiences, relationships, personal growth and everyday life.",
-    image: "/images/img%20(7).jpg",
-    alt: "Friends sharing a meaningful conversation",
+    svg: "conversations" as const,
     dot: "bg-sky",
     span: "lg:col-span-2",
   },
@@ -42,8 +45,7 @@ const ways = [
     index: "05",
     title: "Community Engagement",
     body: "Building a community where people can connect, share perspectives and engage with conversations that encourage emotional growth and well-being.",
-    image: "/images/conversation.jpg",
-    alt: "People connecting in a supportive community conversation",
+    svg: "community" as const,
     dot: "bg-sky",
     span: "sm:col-span-2 lg:col-span-3",
   },
@@ -94,17 +96,23 @@ export default function WaysWeShowUp() {
               className={`group flex flex-col overflow-hidden rounded-[14px] border border-ink/[0.09] bg-cream/65 transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/20 hover:bg-cream hover:shadow-[0_20px_44px_-24px_rgba(43,58,66,0.18)] ${way.span}`}
             >
               <div className="relative h-48 w-full overflow-hidden bg-sky-pale/40 sm:h-52">
-                <Image
-                  src={way.image}
-                  alt={way.alt}
-                  fill
-                  sizes={
-                    idx < 3
-                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      : "(max-width: 1024px) 100vw, 50vw"
-                  }
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                {way.svg === "conversations" ? (
+                  <DeepConversationsSvg />
+                ) : way.svg === "community" ? (
+                  <CommunityEngagementSvg />
+                ) : (
+                  <Image
+                    src={way.image!}
+                    alt={way.alt!}
+                    fill
+                    sizes={
+                      idx < 3
+                        ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        : "(max-width: 1024px) 100vw, 50vw"
+                    }
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                )}
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-7">
                 <div className="flex items-center justify-between">

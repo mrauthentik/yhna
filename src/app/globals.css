@@ -123,6 +123,35 @@ section[id] {
   animation: hope-pulse 6.5s ease-in-out infinite;
 }
 
+/* Ways We Show Up subtle SVG float animations */
+@keyframes ways-float-y {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ways-float-y-alt {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.ways-float-a {
+  animation: ways-float-y 5.8s ease-in-out infinite;
+}
+
+.ways-float-b {
+  animation: ways-float-y-alt 6.6s ease-in-out infinite 0.7s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -135,7 +164,9 @@ section[id] {
   .hope-sway-3,
   .hope-star-twinkle,
   .hope-mote,
-  .hope-pulse-ring {
+  .hope-pulse-ring,
+  .ways-float-a,
+  .ways-float-b {
     animation: none;
   }
 }
