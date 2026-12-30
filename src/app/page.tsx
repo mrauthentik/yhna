@@ -6,10 +6,12 @@ import Mission from "@/components/Mission";
 import Founder from "@/components/Founder";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import ScrollAnimations from "@/components/ScrollAnimations";
 
 export default function Home() {
   return (
     <>
+      <ScrollAnimations />
       <Navbar />
       <main className="flex-1">
         <Hero />

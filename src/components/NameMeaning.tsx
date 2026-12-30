@@ -35,17 +35,26 @@ const letters = [
 
 export default function NameMeaning() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="clip-slant-r pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">
+        <p
+          data-animate
+          className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep"
+        >
           The meaning behind our name
         </p>
-        <h2 className="mt-4 max-w-2xl font-serif text-3xl font-medium tracking-tight text-ink md:text-5xl">
+        <h2
+          data-animate
+          className="mt-4 max-w-2xl font-serif text-3xl font-medium tracking-tight text-ink md:text-5xl"
+        >
           Four letters, one{" "}
           <span className="text-gold-deep">promise</span>
         </h2>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          data-animate-stagger
+          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {letters.map((item) => (
             <div
               key={item.letter}

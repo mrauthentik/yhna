@@ -16,3 +16,23 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
 }
+
+/* Clip-path section dividers */
+.clip-slant-l {
+  clip-path: polygon(0 56px, 100% 0, 100% 100%, 0 100%);
+}
+
+.clip-slant-r {
+  clip-path: polygon(0 0, 100% 56px, 100% 100%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  .clip-slant-l,
+  .clip-slant-r {
+    clip-path: polygon(0 80px, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .clip-slant-r {
+    clip-path: polygon(0 0, 100% 80px, 100% 100%, 0 100%);
+  }
+}

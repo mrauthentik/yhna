@@ -8,17 +8,23 @@ const paragraphs = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-white py-20 md:py-28">
+    <section id="about" className="clip-slant-l bg-white pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">
+        <p
+          data-animate
+          className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep"
+        >
           About us
         </p>
-        <h2 className="mt-4 max-w-2xl font-serif text-3xl font-medium tracking-tight text-ink md:text-5xl">
+        <h2
+          data-animate
+          className="mt-4 max-w-2xl font-serif text-3xl font-medium tracking-tight text-ink md:text-5xl"
+        >
           A space where hope is{" "}
           <span className="text-sky-deep">revived and nurtured</span>
         </h2>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div data-animate-stagger className="mt-12 grid gap-6 md:grid-cols-2">
           {paragraphs.map((p, i) => (
             <p
               key={i}

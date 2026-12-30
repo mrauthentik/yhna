@@ -1,14 +1,20 @@
+import Image from "next/image";
+
 export default function Footer() {
   return (
-    <footer className="bg-ink py-14 text-cream">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 text-center">
-        <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky font-serif text-lg font-semibold text-ink">
-            Y
-          </span>
-          <span className="font-serif text-xl font-semibold tracking-tight">
-            YHNA<span className="text-gold"> Therapy</span>
-          </span>
+    <footer className="clip-slant-r bg-ink pb-10 pt-20 text-cream">
+      <div
+        data-animate
+        className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 text-center"
+      >
+        <a href="#top" className="flex items-center gap-3">
+          <Image
+            src="/yhna_logo.png"
+            alt="YHNA Therapy logo"
+            width={120}
+            height={44}
+            className="h-10 w-auto object-contain brightness-0 invert"
+          />
         </a>
         <p className="max-w-md text-sm leading-relaxed text-cream/70">
           Your Hope Nurturing Agency — fostering emotional wellness through

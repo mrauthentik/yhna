@@ -1,17 +1,29 @@
+import Image from "next/image";
+
 export default function Founder() {
   return (
-    <section id="founder" className="py-20 md:py-28">
+    <section
+      id="founder"
+      className="clip-slant-r pb-24 pt-28 md:pb-32 md:pt-36"
+    >
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-12 md:grid-cols-2">
-          <div>
-            {/* Portrait placeholder */}
-            <div className="relative mx-auto flex h-72 w-72 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-gradient-to-br from-sky/50 via-sky-pale to-gold/30 shadow-lg md:h-80 md:w-80">
-              <span className="font-serif text-7xl font-semibold text-white/80">
-                AJ
-              </span>
+          <div data-animate className="flex justify-center">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -inset-4 rounded-full bg-sky/30"
+              />
+              <Image
+                src="/Juliana.jpeg"
+                alt="Afoneh Juliana, Founder & Creative Director of YHNA Therapy"
+                width={340}
+                height={340}
+                className="relative h-72 w-72 rounded-full border-4 border-white object-cover shadow-xl md:h-96 md:w-96"
+              />
             </div>
           </div>
-          <div>
+          <div data-animate>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">
               Meet the founder
             </p>

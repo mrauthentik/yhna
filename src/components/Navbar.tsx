@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const links = [
   { label: "About", href: "#about" },
   { label: "Our Promise", href: "#promise" },
@@ -8,12 +10,20 @@ const links = [
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky font-serif text-lg font-semibold text-ink">
-            Y
-          </span>
-          <span className="font-serif text-xl font-semibold tracking-tight">
+      <nav
+        data-animate
+        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+      >
+        <a href="#top" className="flex items-center gap-3">
+          <Image
+            src="/yhna_logo.png"
+            alt="YHNA Therapy logo"
+            width={120}
+            height={44}
+            className="h-10 w-auto object-contain"
+            priority
+          />
+          <span className="hidden font-serif text-xl font-semibold tracking-tight sm:block">
             YHNA<span className="text-gold-deep"> Therapy</span>
           </span>
         </a>
