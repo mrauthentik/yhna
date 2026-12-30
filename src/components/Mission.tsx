@@ -8,7 +8,7 @@ const cards = [
     body: "In a world where emotional health is often overlooked and emotional suppression has become normalised, YHNA Therapy exists to remind humanity that emotional stability is fundamental to overall well-being. We create safe, honest and expressive spaces through creative tools, intentional support and emotionally intelligent guidance rooted in truth, not pity.",
     pill: "bg-sky/25 text-ink/80",
     accentBorder: "group-hover:border-sky-deep/40",
-    image: "/images/mission-conversation.jpg",
+    image: "/images/img%20(1).jpg",
     alt: "Two people sharing a warm conversation over coffee",
   },
   {

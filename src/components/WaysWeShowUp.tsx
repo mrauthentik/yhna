@@ -4,35 +4,48 @@ import { EyebrowPill, HighlightPill } from "./HeroPrimitives";
 const ways = [
   {
     index: "01",
-    title: "Writing & Storytelling",
-    body: "Putting feelings into words is often the first step toward making sense of them.",
+    title: "Book Writing and Publishing",
+    body: "Creating books and written resources that encourage emotional awareness, reflection and personal development.",
     image: "/images/ways-writing.jpg",
     alt: "Hands writing in a notebook",
     dot: "bg-sky",
+    span: "lg:col-span-2",
   },
   {
     index: "02",
-    title: "Creative Arts",
-    body: "Painting, music and making — channels for emotions that words cannot always hold.",
+    title: "Music and Creative Expression",
+    body: "Creating meaningful music that communicates emotions, inspires hope and promotes emotional well-being.",
     image: "/images/ways-art.jpg",
     alt: "Colourful art supplies and creative tools",
     dot: "bg-gold",
+    span: "lg:col-span-2",
   },
   {
     index: "03",
-    title: "Guided Conversation",
-    body: "Meaningful, judgement-free dialogue where you are truly heard.",
-    image: "/images/ways-conversation.jpg",
+    title: "Deep Conversations",
+    body: "Organising interactive conversations and discussions around emotional experiences, relationships, personal growth and everyday life.",
+    image: "/images/img%20(7).jpg",
     alt: "Friends sharing a meaningful conversation",
     dot: "bg-sky",
+    span: "lg:col-span-2",
   },
   {
     index: "04",
-    title: "Quiet Reflection",
-    body: "Space to pause, breathe and reconnect with what you actually need.",
-    image: "/images/ways-reflection.jpg",
-    alt: "A calm meditation practice",
+    title: "Emotional Wellness Education",
+    body: "Sharing informative and engaging content that promotes emotional awareness, self-understanding and healthier perspectives on life.",
+    image: "/images/about-letter.jpg",
+    alt: "Reflective writing on a page for emotional wellness education",
     dot: "bg-gold",
+    span: "lg:col-span-3",
+  },
+  {
+    index: "05",
+    title: "Community Engagement",
+    body: "Building a community where people can connect, share perspectives and engage with conversations that encourage emotional growth and well-being.",
+    image: "/images/conversation.jpg",
+    alt: "People connecting in a supportive community conversation",
+    dot: "bg-sky",
+    span: "sm:col-span-2 lg:col-span-3",
   },
 ];
 
@@ -40,7 +53,7 @@ export default function WaysWeShowUp() {
   return (
     <section
       id="ways"
-      className="relative overflow-hidden border-t border-ink/[0.06] bg-white py-20 md:py-24 lg:py-28"
+      className="relative overflow-x-clip border-t border-ink/[0.06] bg-white py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 lg:px-10 xl:px-16">
         {/* Header row: editorial split matching Hero proportions */}
@@ -70,26 +83,30 @@ export default function WaysWeShowUp() {
           </p>
         </div>
 
-        {/* 4-column card grid */}
+        {/* Balanced 5-card bento grid (3 on top row, 2 equal wider cards below) */}
         <div
           data-animate-stagger
-          className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4"
+          className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-6"
         >
-          {ways.map((way) => (
+          {ways.map((way, idx) => (
             <article
               key={way.title}
-              className="group flex flex-col overflow-hidden rounded-[14px] border border-ink/[0.09] bg-cream/65 transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/20 hover:bg-cream hover:shadow-[0_20px_44px_-24px_rgba(43,58,66,0.18)]"
+              className={`group flex flex-col overflow-hidden rounded-[14px] border border-ink/[0.09] bg-cream/65 transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/20 hover:bg-cream hover:shadow-[0_20px_44px_-24px_rgba(43,58,66,0.18)] ${way.span}`}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-sky-pale/40">
+              <div className="relative h-48 w-full overflow-hidden bg-sky-pale/40 sm:h-52">
                 <Image
                   src={way.image}
                   alt={way.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes={
+                    idx < 3
+                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      : "(max-width: 1024px) 100vw, 50vw"
+                  }
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-6 md:p-7">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold tracking-[0.08em] text-ink/45">
                     {way.index}
@@ -99,7 +116,7 @@ export default function WaysWeShowUp() {
                     className={`h-2 w-2 rounded-full ${way.dot}`}
                   />
                 </div>
-                <h3 className="mt-3.5 font-sans text-[18.5px] font-medium tracking-[-0.02em] text-ink">
+                <h3 className="mt-3.5 font-sans text-[19px] font-medium tracking-[-0.02em] text-ink">
                   {way.title}
                 </h3>
                 <p className="mt-2.5 text-[14.5px] leading-[1.68] text-ink/75">
