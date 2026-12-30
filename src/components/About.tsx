@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const paragraphs = [
   "YHNA Therapy stands for Your Hope Nurturing Agency. It is a model of emotional wellness, a vision, a mission and a movement born out of a passion to see individuals emotionally sound and whole.",
   "It is designed for individuals who feel stuck, wounded, silenced or overwhelmed — including those carrying emotional weight they may not know how to articulate.",
@@ -24,17 +26,35 @@ export default function About() {
           <span className="text-sky-deep">revived and nurtured</span>
         </h2>
 
-        <div data-animate-stagger className="mt-12 grid gap-6 md:grid-cols-2">
-          {paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className={`leading-relaxed text-ink/75 ${
-                i === 0 ? "md:col-span-2 md:text-lg" : ""
-              }`}
-            >
-              {p}
-            </p>
-          ))}
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-3">
+          <div data-animate className="lg:col-span-1">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="absolute -left-4 -top-4 h-full w-full rounded-[2rem] bg-sky/30"
+              />
+              <Image
+                src="/images/about-letter.jpg"
+                alt="A letter being written by hand"
+                width={640}
+                height={800}
+                className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-lg"
+              />
+            </div>
+          </div>
+
+          <div data-animate-stagger className="grid gap-6 lg:col-span-2 md:grid-cols-2">
+            {paragraphs.map((p, i) => (
+              <p
+                key={i}
+                className={`leading-relaxed text-ink/75 ${
+                  i === 0 ? "md:col-span-2 md:text-lg" : ""
+                }`}
+              >
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </section>

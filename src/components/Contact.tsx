@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { FaCheck, FaEnvelope, FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { FaFacebookF, FaYoutube } from "react-icons/fa";
@@ -132,6 +133,20 @@ export default function Contact() {
                   <FaYoutube size={18} />
                 </a>
               </div>
+            </div>
+
+            <div data-animate className="relative mt-10">
+              <div
+                aria-hidden
+                className="absolute -bottom-3 -right-3 h-full w-full rounded-[1.5rem] bg-gold/30"
+              />
+              <Image
+                src="/images/contact-tea.jpg"
+                alt="A warm cup of tea — a moment of calm"
+                width={640}
+                height={360}
+                className="relative h-48 w-full rounded-[1.5rem] object-cover"
+              />
             </div>
           </div>
 

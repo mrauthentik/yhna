@@ -20,7 +20,7 @@ export default function Navbar() {
             alt="YHNA Therapy logo"
             width={120}
             height={44}
-            className="h-10 w-auto object-contain"
+            className="h-14 w-auto object-contain"
             priority
           />
           <span className="hidden font-serif text-xl font-semibold tracking-tight sm:block">

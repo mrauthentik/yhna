@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import NameMeaning from "@/components/NameMeaning";
 import Mission from "@/components/Mission";
+import WaysWeShowUp from "@/components/WaysWeShowUp";
 import Founder from "@/components/Founder";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
         <About />
         <NameMeaning />
         <Mission />
+        <WaysWeShowUp />
         <Founder />
         <Contact />
       </main>

@@ -12,13 +12,14 @@ export default function ScrollAnimations() {
       gsap.utils.toArray<HTMLElement>("[data-animate]").forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 36 },
+          { opacity: 0, y: 72, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            scale: 1,
+            duration: 1.2,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
           }
         );
       });
@@ -28,14 +29,15 @@ export default function ScrollAnimations() {
         .forEach((el) => {
           gsap.fromTo(
             el.children,
-            { opacity: 0, y: 28 },
+            { opacity: 0, y: 56, scale: 0.97 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.8,
-              stagger: 0.12,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+              scale: 1,
+              duration: 1,
+              stagger: 0.15,
+              ease: "expo.out",
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
             }
           );
         });

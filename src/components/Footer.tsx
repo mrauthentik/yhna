@@ -13,7 +13,7 @@ export default function Footer() {
             alt="YHNA Therapy logo"
             width={120}
             height={44}
-            className="h-10 w-auto object-contain brightness-0 invert"
+            className="h-14 w-auto object-contain brightness-0 invert"
           />
         </a>
         <p className="max-w-md text-sm leading-relaxed text-cream/70">
