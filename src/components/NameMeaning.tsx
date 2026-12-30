@@ -35,7 +35,7 @@ const letters = [
 
 export default function NameMeaning() {
   return (
-    <section className="clip-slant-r pb-24 pt-28 md:pb-32 md:pt-36">
+    <section id="name" className="clip-slant-r pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="mx-auto max-w-6xl px-6">
         <p
           data-animate

@@ -29,7 +29,7 @@ const ways = [
 
 export default function WaysWeShowUp() {
   return (
-    <section className="clip-slant-r bg-white pb-24 pt-28 md:pb-32 md:pt-36">
+    <section id="ways" className="clip-slant-r bg-white pb-24 pt-28 md:pb-32 md:pt-36">
       <div className="mx-auto max-w-6xl px-6">
         <p
           data-animate
