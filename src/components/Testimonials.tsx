@@ -15,47 +15,65 @@ const testimonials: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "I finally found a space where I could be honest about how I felt without feeling judged. The writing prompts and conversations helped me find clarity and peace again.",
-    name: "Adaeze Okafor",
+      "I love the idea of using music and creative expression to communicate emotions and inspire hope. YHNA Therapy brings a meaningful perspective to creativity, reminding us that art can be a powerful way to express what words sometimes cannot.",
+    name: "Olu Afoz",
     location: "Lagos, Nigeria",
-    initials: "AO",
+    initials: "OA",
     avatarClass: "bg-sky/30 text-ink ring-sky/40",
   },
   {
     id: "t2",
     quote:
-      "YHNA Therapy gently reminded me that hope is not fragile — it can be rebuilt. Every conversation felt warm, grounded, and deeply intentional from the very first moment.",
-    name: "Chidera Mensah",
+      "Deep Conversations 1.0 was an interesting and meaningful experience. It created room for honest discussions, different perspectives and reflections on issues we sometimes overlook. I particularly appreciated how comfortable and engaging the conversations were.",
+    name: "Mijoymeh Joy",
     location: "Abuja, Nigeria",
-    initials: "CM",
+    initials: "MJ",
     avatarClass: "bg-gold/25 text-ink ring-gold/40",
   },
   {
     id: "t3",
     quote:
-      "Through music and honest storytelling, I learned to put words to emotions I had carried for years. It genuinely feels like breathing easier after a long season.",
-    name: "Toluwani Adeyemi",
-    location: "Ibadan, Nigeria",
-    initials: "TA",
+      "I'm so glad I found YHNA. The work YHNA does has genuinely made a difference in my life, and I love the approach. It has been a meaningful experience for me, and I'd gladly recommend YHNA to anyone looking for support and encouragement.",
+    name: "Uchenna Umoke",
+    location: "Abuja, Nigeria",
+    initials: "UU",
     avatarClass: "bg-sky-pale text-sky-deep ring-sky/35",
   },
   {
     id: "t4",
     quote:
-      "The community discussions feel real, compassionate, and never performative. Listening to others share openly gave me the courage to begin my own journey of growth.",
-    name: "Zainab Ibrahim",
-    location: "Port Harcourt, Nigeria",
-    initials: "ZI",
+      "One thing I particularly appreciate about YHNA Therapy is its use of music as a form of creative expression. The music carries meaningful messages, communicates emotions and offers encouragement in ways that words alone sometimes cannot. I love how the brand uses creativity to inspire hope, promote emotional awareness and connect with people on a deeper level. It is refreshing to see music being used for something so meaningful.",
+    name: "Afevo Isaac",
+    location: "Ondo, Nigeria",
+    initials: "AI",
     avatarClass: "bg-gold/20 text-gold-deep ring-gold/35",
   },
   {
     id: "t5",
     quote:
-      "Afoneh Juliana leads with rare grace and emotional intelligence. Her written resources stayed with me long after reading and quietly shifted how I care for myself.",
-    name: "Grace Nwachukwu",
-    location: "London, UK",
-    initials: "GN",
+      "What I appreciate about YHNA Therapy is the depth and thought behind its written works. The ideas encourage reflection and offer perspectives that can change how you approach everyday situations. It is more than just reading; it is an opportunity to learn and reflect.",
+    name: "Braimoh Joseph",
+    location: "Abuja, Nigeria",
+    initials: "BJ",
     avatarClass: "bg-ink/[0.08] text-ink ring-ink/15",
+  },
+  {
+    id: "t6",
+    quote:
+      "YHNA Therapy has been a beautiful gift, and I am genuinely grateful for its impact on my life. Through its weekly write-ups on stress management, mental health, surviving adulthood, self-prioritisation, embracing yourself, navigating life's pressures and lots more, I have gained valuable insights that encourage reflection, self-understanding and personal growth. I love how relatable, thoughtful and practical the contents are. I celebrate the heart, passion and intentionality behind this beautiful initiative. Thank you, YHNA Therapy, for being a gift that keeps giving.",
+    name: "Peace Brown",
+    location: "Port Harcourt, Nigeria",
+    initials: "PB",
+    avatarClass: "bg-sky/25 text-ink ring-sky/40",
+  },
+  {
+    id: "t7",
+    quote:
+      "YHNA Therapy is building something meaningful. I appreciate the emphasis on emotional awareness, personal growth and creating a space where people can engage with important conversations. I look forward to seeing the brand grow and reach more people.",
+    name: "Sanusi Aliyu",
+    location: "Taraba, Nigeria",
+    initials: "SA",
+    avatarClass: "bg-gold/25 text-ink ring-gold/40",
   },
 ];
 
@@ -179,7 +197,7 @@ export default function Testimonials() {
             onPointerCancel={() => {
               dragStartX.current = null;
             }}
-            className="relative h-[320px] w-full max-w-[1040px] touch-pan-y select-none sm:h-[300px] md:h-[330px]"
+            className="relative h-[530px] w-full max-w-[1060px] touch-pan-y select-none sm:h-[490px] lg:h-[510px] xl:h-[490px]"
           >
             {testimonials.map((item, idx) => {
               const offset = getRelativeOffset(idx, active, total);
@@ -211,7 +229,7 @@ export default function Testimonials() {
                     if (isAdjacent) setActive(idx);
                   }}
                   aria-hidden={!isActive && !isAdjacent}
-                  className={`absolute left-1/2 top-1/2 flex w-[calc(100%-24px)] max-w-[390px] -translate-y-1/2 flex-col rounded-[10px] border bg-white p-7 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:p-8 lg:w-[300px] lg:max-w-none xl:w-[360px] ${positionStyle}`}
+                  className={`absolute left-1/2 top-1/2 flex w-[calc(100%-24px)] max-w-[400px] -translate-y-1/2 flex-col rounded-[10px] border bg-white p-7 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:p-8 lg:w-[310px] lg:max-w-none xl:w-[380px] ${positionStyle}`}
                 >
                   {/* Quote mark icon styled in YHNA sky-deep */}
                   <svg
@@ -225,12 +243,12 @@ export default function Testimonials() {
                     <path d="M0 28V16.8C0 11.2 1.35 6.9 4.05 3.9C6.8 0.9 10.7 -0.35 15.75 0.15L14.4 5.85C11.7 5.7 9.75 6.45 8.55 8.1C7.4 9.7 6.82 11.85 6.82 14.55H14.4V28H0ZM20.7 28V16.8C20.7 11.2 22.05 6.9 24.75 3.9C27.5 0.9 31.4 -0.35 36 0.15L34.65 5.85C31.95 5.7 30 6.45 28.8 8.1C27.65 9.7 27.08 11.85 27.08 14.55H34.65V28H20.7Z" />
                   </svg>
 
-                  {/* Quote text */}
+                  {/* Quote text (full quote on active card, tidy preview on flanking cards) */}
                   <p
-                    className={`mt-5 leading-[1.68] transition-colors duration-500 ${
+                    className={`mt-5 leading-[1.66] transition-colors duration-500 ${
                       isActive
                         ? "text-[14.5px] text-ink/80 md:text-[15px]"
-                        : "text-[13.5px] text-ink/60"
+                        : "line-clamp-5 text-[13.5px] text-ink/60"
                     }`}
                   >
                     {item.quote}
