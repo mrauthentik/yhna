@@ -82,26 +82,30 @@ export default function Hero() {
               <div
                 aria-hidden="true"
                 data-hero-ring
-                className="animate-ring-breathe-slow absolute inset-0 rounded-full border-[7px] border-ink/[0.11] md:border-[9px]"
+                data-hero-depth="-28"
+                className="absolute inset-0 rounded-full border-[7px] border-ink/[0.11] md:border-[9px]"
               />
 
               {/* Concentric ring 2 — middle */}
               <div
                 aria-hidden="true"
                 data-hero-ring
-                className="animate-ring-breathe absolute inset-[9%] rounded-full border-[7px] border-sky/40 md:border-[9px]"
+                data-hero-depth="-14"
+                className="absolute inset-[9%] rounded-full border-[7px] border-sky/40 md:border-[9px]"
               />
 
               {/* Concentric ring 3 — inner halo framing the portrait */}
               <div
                 aria-hidden="true"
                 data-hero-ring
+                data-hero-depth="8"
                 className="absolute inset-[18%] rounded-full border-[7px] border-gold/30 md:border-[9px]"
               />
 
               {/* Circular portrait centered inside the concentric rings */}
               <div
                 data-hero-portrait
+                data-hero-depth="20"
                 className="absolute inset-[20.5%] overflow-hidden rounded-full border-[6px] border-cream bg-sky-pale shadow-[0_24px_56px_-22px_rgba(43,58,66,0.28)]"
               >
                 <Image

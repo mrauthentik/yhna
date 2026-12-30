@@ -22,20 +22,24 @@ export default function Founder() {
               <div
                 aria-hidden="true"
                 data-ring
+                data-ring-depth="-24"
                 className="absolute inset-0 rounded-full border-[7px] border-ink/[0.11] md:border-[8px]"
               />
               <div
                 aria-hidden="true"
                 data-ring
+                data-ring-depth="-12"
                 className="absolute inset-[9%] rounded-full border-[7px] border-sky/40 md:border-[8px]"
               />
               <div
                 aria-hidden="true"
                 data-ring
+                data-ring-depth="8"
                 className="absolute inset-[18%] rounded-full border-[7px] border-gold/30 md:border-[8px]"
               />
               <div
                 data-image-reveal
+                data-ring-depth="18"
                 className="absolute inset-[20.5%] overflow-hidden rounded-full border-[6px] border-cream bg-sky-pale shadow-[0_24px_56px_-22px_rgba(43,58,66,0.28)]"
               >
                 <Image

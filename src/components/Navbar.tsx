@@ -55,6 +55,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
+        data-nav-onload
         className="mx-auto flex max-w-[1320px] items-center justify-between px-6 py-4 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:px-10 lg:py-5 xl:px-16"
       >
         {/* Left: Brand logo */}
@@ -224,6 +225,17 @@ export default function Navbar() {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Whisper-thin GSAP scroll progress thread */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden bg-transparent"
+      >
+        <div
+          data-scroll-progress
+          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-sky via-sky-deep to-gold"
+        />
       </div>
     </header>
   );

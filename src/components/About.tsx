@@ -13,15 +13,17 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-ink/[0.06] bg-white py-20 md:py-24 lg:py-28"
+      className="relative overflow-x-clip border-t border-ink/[0.06] bg-white py-20 md:py-24 lg:py-28"
     >
       {/* Subtle concentric arc accent echoing the Hero motif */}
       <div
         aria-hidden="true"
+        data-parallax="-40"
         className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full border-[6px] border-ink/[0.03]"
       />
       <div
         aria-hidden="true"
+        data-parallax="26"
         className="pointer-events-none absolute -right-28 -top-28 h-[320px] w-[320px] rounded-full border-[6px] border-sky/15"
       />
 
@@ -49,10 +51,11 @@ export default function About() {
 
         {/* Content split */}
         <div className="mt-12 grid items-start gap-12 lg:mt-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14 xl:gap-20">
-          {/* Editorial framed image */}
-          <div className="relative mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
+          {/* Editorial sticky framed image (glides smoothly beside story on desktop) */}
+          <div className="relative mx-auto w-full max-w-[420px] lg:sticky lg:top-28 lg:mx-0 lg:max-w-none lg:self-start">
             <div
               aria-hidden="true"
+              data-parallax="-18"
               className="absolute -bottom-3.5 -left-3.5 h-full w-full rounded-[16px] border-[2px] border-sky/40"
             />
             <div

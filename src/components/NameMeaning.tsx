@@ -44,10 +44,12 @@ export default function NameMeaning() {
       {/* Subtle decorative concentric circles in background corner */}
       <div
         aria-hidden="true"
+        data-parallax="42"
         className="pointer-events-none absolute -bottom-48 -left-48 h-[460px] w-[460px] rounded-full border-[6px] border-ink/[0.035]"
       />
       <div
         aria-hidden="true"
+        data-parallax="-26"
         className="pointer-events-none absolute -bottom-32 -left-32 h-[330px] w-[330px] rounded-full border-[6px] border-gold/15"
       />
 
