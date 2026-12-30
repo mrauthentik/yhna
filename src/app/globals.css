@@ -12,12 +12,135 @@
   --font-serif: var(--font-fraunces);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);
 }
 
-/* Clip-path section dividers */
+section[id] {
+  scroll-margin-top: 82px;
+}
+
+/* Subtle ambient breathing for hero concentric rings */
+@keyframes ring-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+.animate-ring-breathe {
+  animation: ring-breathe 8s ease-in-out infinite;
+}
+
+.animate-ring-breathe-slow {
+  animation: ring-breathe 10s ease-in-out infinite 1.5s;
+}
+
+/* Contact "Hope in Bloom" ambient SVG animations */
+@keyframes hope-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.7deg);
+  }
+}
+
+@keyframes hope-sway-alt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.6deg);
+  }
+}
+
+@keyframes hope-twinkle {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.76);
+  }
+}
+
+@keyframes hope-mote-float {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0px) scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-9px) scale(1.12);
+  }
+}
+
+@keyframes hope-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.2;
+  }
+  50% {
+    stroke-opacity: 0.45;
+  }
+}
+
+.hope-sway-1 {
+  animation: hope-sway 7.5s ease-in-out infinite;
+}
+
+.hope-sway-2 {
+  animation: hope-sway-alt 9.2s ease-in-out infinite 0.8s;
+}
+
+.hope-sway-3 {
+  animation: hope-sway 10.6s ease-in-out infinite 1.4s;
+}
+
+.hope-star-twinkle {
+  animation: hope-twinkle 4.2s ease-in-out infinite;
+}
+
+.hope-mote {
+  animation: hope-mote-float 6s ease-in-out infinite;
+}
+
+.hope-pulse-ring {
+  animation: hope-pulse 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ring-breathe,
+  .animate-ring-breathe-slow,
+  .hope-sway-1,
+  .hope-sway-2,
+  .hope-sway-3,
+  .hope-star-twinkle,
+  .hope-mote,
+  .hope-pulse-ring {
+    animation: none;
+  }
+}
+
+/* Clip-path section dividers (kept for backwards compatibility) */
 .clip-slant-l {
   clip-path: polygon(0 56px, 100% 0, 100% 100%, 0 100%);
 }

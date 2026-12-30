@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BrushUnderline, EyebrowPill, HighlightPill } from "./HeroPrimitives";
 
 const paragraphs = [
   "YHNA Therapy stands for Your Hope Nurturing Agency. It is a model of emotional wellness, a vision, a mission and a movement born out of a passion to see individuals emotionally sound and whole.",
@@ -10,50 +11,95 @@ const paragraphs = [
 
 export default function About() {
   return (
-    <section id="about" className="clip-slant-l bg-white pb-24 pt-28 md:pb-32 md:pt-36">
-      <div className="mx-auto max-w-6xl px-6">
-        <p
-          data-animate
-          className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep"
-        >
-          About us
-        </p>
-        <h2
-          data-animate
-          className="mt-4 max-w-2xl font-serif text-3xl font-medium tracking-tight text-ink md:text-5xl"
-        >
-          A space where hope is{" "}
-          <span className="text-sky-deep">revived and nurtured</span>
-        </h2>
+    <section
+      id="about"
+      className="relative overflow-hidden border-t border-ink/[0.06] bg-white py-20 md:py-24 lg:py-28"
+    >
+      {/* Subtle concentric arc accent echoing the Hero motif */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full border-[6px] border-ink/[0.03]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-28 -top-28 h-[320px] w-[320px] rounded-full border-[6px] border-sky/15"
+      />
 
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-3">
-          <div data-animate className="lg:col-span-1">
-            <div className="relative">
-              <div
-                aria-hidden
-                className="absolute -left-4 -top-4 h-full w-full rounded-[2rem] bg-sky/30"
-              />
-              <Image
-                src="/images/about-letter.jpg"
-                alt="A letter being written by hand"
-                width={640}
-                height={800}
-                className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-lg"
-              />
+      <div className="relative mx-auto w-full max-w-[1320px] px-6 md:px-10 lg:px-10 xl:px-16">
+        {/* Section header */}
+        <div className="max-w-[700px]">
+          <div data-animate>
+            <EyebrowPill icon="heart">About us</EyebrowPill>
+          </div>
+          <h2
+            data-text-reveal
+            className="mt-6 font-sans text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.18] tracking-[-0.03em] text-ink"
+          >
+            <span className="block">
+              A space where{" "}
+              <BrushUnderline tone="gold">hope</BrushUnderline> is
+            </span>
+            <span className="mt-1.5 block">
+              <HighlightPill tone="sky" className="-ml-1.5 sm:-ml-2">
+                revived and nurtured
+              </HighlightPill>
+            </span>
+          </h2>
+        </div>
+
+        {/* Content split */}
+        <div className="mt-12 grid items-start gap-12 lg:mt-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14 xl:gap-20">
+          {/* Editorial framed image */}
+          <div className="relative mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-none">
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3.5 -left-3.5 h-full w-full rounded-[16px] border-[2px] border-sky/40"
+            />
+            <div
+              data-image-reveal
+              className="relative overflow-hidden rounded-[14px] border border-ink/[0.08] bg-cream shadow-[0_24px_56px_-26px_rgba(43,58,66,0.2)]"
+            >
+              <div className="relative aspect-[4/5] w-full">
+                <Image
+                  src="/images/about-letter.jpg"
+                  alt="A letter being written by hand"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
 
-          <div data-animate-stagger className="grid gap-6 lg:col-span-2 md:grid-cols-2">
-            {paragraphs.map((p, i) => (
-              <p
-                key={i}
-                className={`leading-relaxed text-ink/75 ${
-                  i === 0 ? "md:col-span-2 md:text-lg" : ""
-                }`}
-              >
-                {p}
-              </p>
-            ))}
+          {/* Verbatim editorial copy */}
+          <div className="flex flex-col">
+            <p
+              data-animate
+              className="text-[17px] font-normal leading-[1.68] tracking-[-0.01em] text-ink/90 sm:text-[18.5px]"
+            >
+              {paragraphs[0]}
+            </p>
+
+            <div
+              data-animate-stagger
+              className="mt-8 grid gap-x-8 gap-y-7 border-t border-ink/[0.08] pt-8 sm:grid-cols-2"
+            >
+              {paragraphs.slice(1).map((p, i) => (
+                <div key={i} className="flex flex-col gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold tracking-wider ${
+                      i % 2 === 0
+                        ? "bg-sky/25 text-ink/80"
+                        : "bg-gold/25 text-ink/80"
+                    }`}
+                  >
+                    0{i + 1}
+                  </span>
+                  <p className="text-[15px] leading-[1.7] text-ink/75">{p}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

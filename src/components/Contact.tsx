@@ -1,35 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { FaCheck, FaEnvelope, FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { FaFacebookF, FaYoutube } from "react-icons/fa";
-
-const enquiryTypes = [
-  { id: "general", label: "General enquiry" },
-  { id: "partnership", label: "Partnership & collaboration" },
-  { id: "session", label: "Session enquiry" },
-];
+import HopeBranchSvg from "./HopeBranchSvg";
 
 const WHATSAPP_NUMBER = "2347040209755";
 
 export default function Contact() {
-  const [type, setType] = useState("general");
   const [sent, setSent] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const enquiryLabel =
-      enquiryTypes.find((t) => t.id === type)?.label ?? "General enquiry";
 
     const text = [
       "Hello YHNA Therapy,",
       "",
       `Name: ${data.get("name")}`,
       `Email: ${data.get("email")}`,
-      `Enquiry type: ${enquiryLabel}`,
-      `Subject: ${data.get("subject")}`,
       "",
       String(data.get("message") ?? ""),
     ].join("\n");
@@ -45,245 +34,218 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="clip-slant-l bg-white pb-24 pt-28 md:pb-32 md:pt-36"
+      className="relative overflow-hidden border-t border-ink/[0.06] bg-[#faf8f3]"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-12 lg:grid-cols-5">
-          {/* Left: intro + details */}
-          <div className="lg:col-span-2">
-            <p
-              data-animate
-              className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep"
-            >
-              Contact us
-            </p>
+      <div className="grid min-h-[600px] lg:min-h-[660px] lg:grid-cols-[1.95fr_1fr]">
+        {/* Left panel (~66%): warm muted canvas matching reference left side */}
+        <div className="relative flex items-center bg-[#f1ece1] px-6 py-20 md:px-12 md:py-24 lg:py-28 lg:pl-[max(3rem,calc((100vw-1320px)/2+4rem))] lg:pr-28 xl:pr-36">
+          {/* Subtle upper-left radial aura (echoes reference soft upper-left blush) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-20 h-[380px] w-[380px] rounded-full bg-gold/[0.14] blur-[88px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-10 top-10 h-[260px] w-[260px] rounded-full bg-sky/[0.14] blur-[80px]"
+          />
+
+          <div className="relative z-10 w-full max-w-[520px]">
             <h2
               data-animate
-              className="mt-4 font-serif text-3xl font-medium tracking-tight text-ink md:text-4xl"
+              className="font-serif text-[clamp(2.6rem,5vw,4rem)] font-normal leading-[1.08] tracking-[-0.025em] text-ink"
             >
-              Begin a <span className="text-sky-deep">conversation</span>
+              Contact Us
             </h2>
+
             <p
               data-animate
-              className="mt-5 leading-relaxed text-ink/70"
+              className="mt-5 max-w-[490px] font-serif text-[15.5px] leading-[1.68] text-ink/80 sm:text-[16px]"
             >
-              Whether you have a question, a story to share, or you&apos;d like
-              to explore working together — we&apos;d love to hear from you.
+              We&apos;d love to hear from you! Whether you have a{" "}
+              <strong className="font-semibold text-ink">question</strong>, a
+              story to share, or want to explore working together — we are ready
+              to help.
             </p>
 
-            <ul data-animate className="mt-8 space-y-4 text-sm">
-              <li className="flex items-start gap-3">
-                <FaEnvelope className="mt-0.5 text-sky-deep" />
-                <span>
-                  <span className="font-semibold text-ink">Email</span>
-                  <br />
-                  <a
-                    href="mailto:yhna.therapy@gmail.com"
-                    className="text-sky-deep hover:underline"
-                  >
-                    yhna.therapy@gmail.com
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <FaPhone className="mt-0.5 text-sky-deep" />
-                <span>
-                  <span className="font-semibold text-ink">
-                    Phone / WhatsApp
+            {sent ? (
+              <div
+                data-animate
+                className="mt-10 rounded-[12px] border border-ink/10 bg-white/75 p-7"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky/25 text-sky-deep">
+                    <FaCheck size={18} />
                   </span>
-                  <br />
-                  <a
-                    href="tel:+2347040209755"
-                    className="text-sky-deep hover:underline"
+                  <div>
+                    <h3 className="font-serif text-xl font-medium text-ink">
+                      Opening WhatsApp…
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-ink/75">
+                      Your message is ready to send on WhatsApp. You can also
+                      reach us at{" "}
+                      <a
+                        href="https://wa.me/2347040209755"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-sky-deep hover:underline"
+                      >
+                        +234 704 020 9755
+                      </a>
+                      .
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSent(false)}
+                  className="mt-5 text-[13px] font-medium text-ink/70 underline underline-offset-4 transition-colors hover:text-sky-deep"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form
+                data-animate-stagger
+                onSubmit={handleSubmit}
+                className="mt-10 space-y-7"
+              >
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-serif text-[14.5px] font-medium text-ink"
                   >
-                    +234 704 020 9755
-                  </a>
-                </span>
-              </li>
-            </ul>
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Type name"
+                    className="mt-1.5 w-full border-0 border-b border-ink/45 bg-transparent pb-2.5 pt-1 text-[13.5px] text-ink outline-none transition-colors placeholder:text-ink/45 focus:border-sky-deep"
+                  />
+                </div>
 
-            <div data-animate className="mt-8">
-              <p className="text-sm font-semibold text-ink">Follow us</p>
-              <div className="mt-3 flex gap-3">
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-serif text-[14.5px] font-medium text-ink"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="Type email address"
+                    className="mt-1.5 w-full border-0 border-b border-ink/45 bg-transparent pb-2.5 pt-1 text-[13.5px] text-ink outline-none transition-colors placeholder:text-ink/45 focus:border-sky-deep"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-serif text-[14.5px] font-medium text-ink"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={1}
+                    placeholder="Type your message"
+                    className="mt-1.5 w-full resize-none border-0 border-b border-ink/45 bg-transparent pb-2.5 pt-1 text-[13.5px] text-ink outline-none transition-colors placeholder:text-ink/45 focus:border-sky-deep"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    className="group inline-flex items-center gap-3 rounded-[3px] bg-sky-deep px-6 py-2.5 font-serif text-[14.5px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:shadow-[0_10px_24px_-12px_rgba(43,58,66,0.45)]"
+                  >
+                    <span>Send message</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      <path d="m6 3.5 4.5 4.5L6 12.5" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Quiet direct contact details & socials */}
+            <div
+              data-animate
+              className="mt-11 flex flex-wrap items-center justify-between gap-4 border-t border-ink/[0.1] pt-5 text-[12.5px] text-ink/65"
+            >
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href="mailto:yhna.therapy@gmail.com"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-deep"
+                >
+                  <FaEnvelope size={12} className="text-sky-deep" />
+                  <span>yhna.therapy@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+2347040209755"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-deep"
+                >
+                  <FaPhone size={11} className="text-sky-deep" />
+                  <span>+234 704 020 9755</span>
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3">
                 <a
                   href="https://whatsapp.com/channel/0029VaCfLWK0LKZHM4TRDX3C"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp channel"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-pale text-ink transition-colors hover:bg-[#25D366] hover:text-white"
+                  className="text-ink/55 transition-colors hover:text-[#25D366]"
                 >
-                  <FaWhatsapp size={18} />
+                  <FaWhatsapp size={15} />
                 </a>
                 <a
                   href="https://www.facebook.com/share/1crnCKB8iK/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-pale text-ink transition-colors hover:bg-[#1877F2] hover:text-white"
+                  className="text-ink/55 transition-colors hover:text-[#1877F2]"
                 >
-                  <FaFacebookF size={16} />
+                  <FaFacebookF size={13} />
                 </a>
                 <a
                   href="https://youtube.com/@yhna.therapy"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-pale text-ink transition-colors hover:bg-[#FF0000] hover:text-white"
+                  className="text-ink/55 transition-colors hover:text-[#FF0000]"
                 >
-                  <FaYoutube size={18} />
+                  <FaYoutube size={15} />
                 </a>
               </div>
             </div>
-
-            <div data-animate className="relative mt-10">
-              <div
-                aria-hidden
-                className="absolute -bottom-3 -right-3 h-full w-full rounded-[1.5rem] bg-gold/30"
-              />
-              <Image
-                src="/images/contact-tea.jpg"
-                alt="A warm cup of tea — a moment of calm"
-                width={640}
-                height={360}
-                className="relative h-48 w-full rounded-[1.5rem] object-cover"
-              />
-            </div>
           </div>
+        </div>
 
-          {/* Right: form */}
-          <div
-            data-animate
-            className="rounded-3xl border border-ink/10 bg-cream p-8 lg:col-span-3"
-          >
-            {sent ? (
-              <div className="flex h-full min-h-80 flex-col items-center justify-center text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sky-pale text-sky-deep">
-                  <FaCheck size={22} />
-                </span>
-                <h3 className="mt-5 font-serif text-2xl font-semibold text-ink">
-                  Opening WhatsApp…
-                </h3>
-                <p className="mt-2 max-w-sm text-sm text-ink/70">
-                  Your message has been prepared — continue the conversation on
-                  WhatsApp. You can also reach us at{" "}
-                  <a
-                    href="https://wa.me/2347040209755"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-sky-deep hover:underline"
-                  >
-                    +234 704 020 9755
-                  </a>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <p className="mb-3 text-sm font-semibold text-ink">
-                    I&apos;m reaching out about…
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {enquiryTypes.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setType(t.id)}
-                        className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                          type === t.id
-                            ? "bg-sky-deep text-white"
-                            : "bg-white text-ink/70 ring-1 ring-ink/10 hover:ring-gold"
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+        {/* Right panel (~34%): lighter canvas with seam-straddling logo + animated SVG */}
+        <div className="relative hidden overflow-visible bg-[#faf8f3] lg:block">
+          <HopeBranchSvg />
+        </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="mb-1.5 block text-sm font-medium text-ink"
-                    >
-                      Name
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-sky-deep"
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="mb-1.5 block text-sm font-medium text-ink"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-sky-deep"
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="mb-1.5 block text-sm font-medium text-ink"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    required
-                    className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-sky-deep"
-                    placeholder="What is this about?"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-1.5 block text-sm font-medium text-ink"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    className="w-full resize-none rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-sky-deep"
-                    placeholder="Tell us what's on your mind…"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink sm:w-auto"
-                >
-                  <FaWhatsapp size={16} />
-                  Send via WhatsApp
-                </button>
-                <p className="text-xs text-ink/50">
-                  Submitting opens WhatsApp with your message pre-filled, so
-                  you can send it directly to us.
-                </p>
-              </form>
-            )}
-          </div>
+        {/* Mobile/Tablet compact emblem + animated SVG band */}
+        <div className="relative flex h-[300px] items-center justify-center overflow-hidden border-t border-ink/[0.06] bg-[#faf8f3] pl-[26%] lg:hidden">
+          <HopeBranchSvg />
         </div>
       </div>
     </section>
