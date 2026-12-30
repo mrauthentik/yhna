@@ -84,7 +84,9 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 text-sm text-ink/50 transition-colors hover:text-sky-deep"
               >
-                <s.icon size={15} />
+                <span className="flex h-4 w-5 items-center justify-center">
+                  <s.icon size={15} className="block" />
+                </span>
                 {s.label}
               </a>
             ))}
